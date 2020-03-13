@@ -186,3 +186,15 @@ Child types need post-processing, such as deploymentprocesses, variables, and te
 
 #### Tenant Tags (tagsets)
 The migration tool does not specifically migrate tenant tags. The tenant tags are created on the fly with any entities linking to the tenant tags. Because tenant tags do not follow the style of the rest Octopus entities. The most Octopus entities generally have id/name, and when they are referenced, they are referenced by id like Channels-1. However, when tenant tags are referenced by other entities, they are referenced as the actual canonical name like Pod/TenantSun, so you do not have to know the id to find the link and you can directly create the tenant tags when you see the link.
+
+## Authentication
+You can use user_name/password instead of API-KEY to log in and call Octopus APIs
+```json
+{
+  "octopus_endpoint": "https://demo.octopusdeploy.com/api/",
+  "octopus_name": "octopus_demo_server",
+  "user_name": "guest",
+  "password": "guest",
+  "api_key": null
+}
+```
