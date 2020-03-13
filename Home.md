@@ -185,10 +185,10 @@ For some types, minor preparation processing is needed. Tenant Tags (tagsets) __
 Child types need post-processing, such as deploymentprocesses, variables, and tenant variables. Migrating projects, tenants, and libraryvariablesets will create empty deploymentprocesses, variables, and tenantvariables. The migration tool needs to run post-processing to "PUT" the child types after migrating the parent types.
 
 #### Tenant Tags (tagsets)
-The migration tool does not specifically migrate tenant tags. The tenant tags are created on the fly with any entities linking to the tenant tags. Because tenant tags do not follow the style of the rest Octopus entities. The most Octopus entities generally have id/name, and when they are referenced, they are referenced by id like Channels-1. However, when tenant tags are referenced by other entities, they are referenced as the actual canonical name like Pod/TenantSun, so you do not have to know the id to find the link and you can directly create the tenant tags when you see the link.
+Recursively clone only required tags wherever the tags referenced in other items;  use tag's canonical name as the key and value in the src_id_vs_dst_id_map. Now we do not need to clone all tags first before cloning other items. The tenant tags are created on the fly with any entities linking to the tenant tags. Because tenant tags do not follow the style of the rest Octopus entities. The most Octopus entities generally have id/name, and when they are referenced, they are referenced by id like Channels-1. However, when tenant tags are referenced by other entities, they are referenced as the actual canonical name like Pod/TenantSun, so you do not have to know the id to find the link and you can directly create the tenant tags when you see the link. If the destination space already has the same tagset, each tag of each tagset must use the destination Tag ID not the source Tag ID, so we have to replace each tag id with the destination ones, otherwise, it shows"Tag Id is in invalid format." What about additional Tag ID in the source space? Do we need to remove the ID from the source tag? Yes!!!
 
 ## Authentication
-You can use user_name/password instead of API-KEY to log in and call Octopus APIs
+You can use user_name/password instead of API-KEY to log in and call Octopus APIs. You do need to explicitly put user_name/password or api_key in the configuration file shown below. These values should be specified in the command line.
 ```json
 {
   "octopus_endpoint": "https://demo.octopusdeploy.com/api/",
@@ -198,3 +198,14 @@ You can use user_name/password instead of API-KEY to log in and call Octopus API
   "api_key": null
 }
 ```
+
+## Other notes
+* The code does not clone interruptions.
+* The code does not clone artifacts.
+* add workaround for variables/all (504 Gateway Time-out) and clone variables; TODO: remove the workaround after fixing https://help.octopus.com/t/504-gateway-time-out-on-getting-all-variables/24732
+* LibraryVariableSets-100 has many versions, so need to sort and write versions one by one; but it seems not very useful for the destination space to keep all versions; so just put the last version.
+* Wherever "Version" is seen in the payload, it must match "Version" from the new space by calling "GET" first before running a "PUT" operation
+* clone_child can handle both deploymentprocesses and variables
+* Octopus bug: PUT variables does not return ScopeValues
+* TODO: For replace_ids, what if a key is a dict?
+* Why replace_ids had a glitch: when the input is 10 items, only 9 of them are replaced with the new ids; Reason: when key is an id, we pop the value and assign the value to the new key. This could cause an unexpected result while iterating the dict. The solution is to iterate the deep copy of dict.keys() not dict.items()
