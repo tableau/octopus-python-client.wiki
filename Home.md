@@ -14,7 +14,7 @@ https://pypi.org/project/octopus-python-client/ (may not be the latest version)
 * -n is the folder name you want to store your local file
 * -o is the Octopus endpoint including /api/
 * -a is action (please see the code or -h for all actions supported)
-* -s Spaces id, also the subfolder name for the items inside this space; if no spaces id specified, the command will download all items inside and outside spaces; and save them under "outer_space"
+* -s Spaces id or name, also the subfolder name for the items inside this space; if no spaces id specified, the command will download all items inside and outside spaces; and save them under "outer_space"
 
 ## Authentication
 
@@ -34,18 +34,18 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 
 * Clone all cloneable types from space to space within an Octopus server
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=Spaces-1 -ds=Spaces-24
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=source_space -ds=destination_space
 ```
 
 * clone all must-have types (environments) + tenants + tagsets
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=Spaces-1 -ds=Spaces-24 -ts=tenants,tagsets
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=source_space -ds=destination_space -ts=tenants,tagsets
 ```
 
 * Clone single item and its all dependencies from one space to another space
 all must-have types (environments) + project "some_project"
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space_item -s=Spaces-1 -ds=Spaces-24 -tp=projects -nm=some_project
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space_item -s=source_space -ds=destination_space -tp=projects -nm=some_project
 ```
 
 ### Clone data from one Octopus server to another Octopus server
