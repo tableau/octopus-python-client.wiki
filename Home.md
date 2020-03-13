@@ -1,3 +1,212 @@
+# Installation
+See README.md
+https://pypi.org/project/octopus-python-client/ (may not be the latest version)
+
+# Run
+## Help
+`octopus_python_client -h`
+
+## Common arguments
+* -u user_name
+* -p password
+* -k api_key
+* -ow means overwrite the existing items without asking
+* -n is the folder name you want to store your local file
+* -o is the Octopus endpoint including /api/
+* -a is action (please see the code or -h for all actions supported)
+* -s Spaces id, also the subfolder name for the items inside this space; if no spaces id specified, the command will download all items inside and outside spaces; and save them under "outer_space"
+
+## Authentication
+
+* by user_name and password
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -u=guest -p=guest -s=Spaces-1 -a=get_all
+```
+
+* by api_key
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_all
+```
+
+## Migration/clone data across spaces/servers
+### Clone data from one space to another space
+-ds means destination space
+
+* Clone all cloneable types from space to space within an Octopus server
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=Spaces-1 -ds=Spaces-24
+```
+
+* clone all must-have types (environments) + tenants + tagsets
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=Spaces-1 -ds=Spaces-24 -ts=tenants,tagsets
+```
+
+* Clone single item and its all dependencies from one space to another space
+all must-have types (environments) + project "some_project"
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space_item -s=Spaces-1 -ds=Spaces-24 -tp=projects -nm=some_project
+```
+
+### Clone data from one Octopus server to another Octopus server
+Clone from Spaces-1 in Octopus server A to Spaces-2 in Octopus server B
+* Step 1: get all data types in Spaces-1 of Octopus server A:
+```
+octopus_python_client -n=octopus_server_A -o=https://octopus_server_A/api/ -k=API-KEY -a=get_all -s=Spaces-1 -ow
+```
+
+* Step 2: copy everything under folder octopus_server_A/Spaces-1 to folder octopus_server_B/fake_space
+* Step 3: run above commands for cloning the whole space, a few types, or one item
+```
+octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=fake_space -ds=Spaces-2
+octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=fake_space -ds=Spaces-2 -ts=tenants,tagsets
+octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space_item -s=fake_space -ds=Spaces-2 -tp=projects -nm=some_project
+```
+
+### A wrapper command calling the existing Octopus import/export APIs (not recommended)
+* Export: if the Octopus server is on-premise and external Octopus server cannot access, you can migrate it to another external Octopus test server and download the migration package and later you can upload the migration package to the internal on-premise Octopus server
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create -tp=migrations/partialexport -bn=export_settings -nm=migration_export_task_response
+```
+
+* Import the project (from the migration package uploaded by the export server)
+If the Octopus server is on-premise and external Octopus server cannot access, you can migrate it to another external Octopus test server and download the migration package and later you can upload the migration package to the internal on-premise Octopus server
+```
+octopus_python_client -n=ceds -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create -tp=migrations/import -bn=import_settings -nm=migration_import_task_response
+```
+
+## Get multiple items
+
+* Get all configurations and settings from a Octopus server
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=get_all -ow
+```
+
+* Get all configurations and settings from Octopus server under a space
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_all -ow
+```
+
+* Get all configurations for a certain type
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_type -tp=home
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_type -tp=spaces
+```
+
+* Get all configurations for a certain type under a space
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_type -tp=projects
+```
+
+* Delete all configurations for a certain type under a space
+If some configurations are referenced by other configurations, you may need to delete the referencing configurations first (delete all packages through command below)
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete_type -tp=packages
+```
+
+## Process single item
+* Get one configuration for a certain type by using the name
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get -tp=tenants -nm=BMW
+```
+
+* Get one configuration for a certain type by using the id
+The item without a name is mostly a child item of a parent item, like deployementprocesses is a child item of a project (you can also get the child item by using the parent item name)
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get -tp=deploymentprocesses -id=deploymentprocess-Projects-901
+```
+
+* Update an existing configuration for a certain type by using the local configuration file
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update -tp=projects -nm="Commerce API Service"
+```
+
+* Update an existing configuration for a certain type by using the id
+The item without a name is mostly a child item of a parent item, like deployementprocesses is a child item of a project
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update -tp=deploymentprocesses -id=deploymentprocess-Projects-901
+```
+
+* Create a new configuration for a certain type by using the local configuration file
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=create -tp=projects -nm=new_project -bn=base_project
+```
+
+* Clone a new configuration for a certain type based on an existing configuration for the same type in the same space
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=clone -tp=environments -nm=cloned_environment -bn=base_environment
+```
+
+* Delete a configuration for a certain type
+it may throw error showing the configuration is used/referenced by other configurations, so you may need to delete the reference configuration first
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete -tp=projects -nm=project_to_be_deleted
+```
+
+* Merge a configuration for a certain type from the local file
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update_merge -tp=tagsets -nm=FeatureFlags -ck=Tags
+```
+
+## Process child item
+
+* Get a child configuration of a parent item
+by using the parent_name, parent_type, child_type, and child_id_key
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=get_child -pt=projects -pn=demo_full_deploy -ct=deploymentprocesses -ck=DeploymentProcessId
+```
+
+* Update a child configuration of a parent item from the local child file
+by using the parent_name, parent_type, child_type, and child_id_key (e.g. 'DeploymentProcessId')
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=update_child -pt=projects -pn=demo_full_deploy -ct=deploymentprocesses -ck=DeploymentProcessId
+```
+
+* Clone a child configuration of a parent item from another parent
+by using the parent_name, base_parent_name, parent_type, child_type, child_id_key (e.g. 'DeploymentProcessId'), and sub_item_key (e.g. 'Steps'. sub_item_key is for extracting the content in the child item. The content is the data changed)
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_child -pt=projects -pn=clone_demo_full_deploy -bp=demo_full_deploy -ct=deploymentprocesses -ck=DeploymentProcessId -sk=Steps
+```
+
+## Projects and deployment processes specific
+* Clone a project including the deployment process based on an existing project
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=clone_project -nm=cloned_project -bn=base_project
+```
+
+* Update the variable sets for a project by adding a suffix
+for the variable sets names and matching the new variable sets
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update_variable_sets -nm=some_project -sf=suffix_name
+```
+
+* Update the variable sets for a project by removing a suffix
+for the variable sets names and matching the new variable sets; -rs means removing the suffix
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update_variable_sets -nm=some_project -sf=suffix_name -rs
+```
+
+* Get a project (can be done by -a=get too)
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_project -nm=some_project
+```
+
+* Delete a project (can be done by -a=delete too)
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete_project -nm=project_to_be_deleted
+```
+
+* Clone a deployment process step from an existing step
+by using the project name (parent_name), new step_name, base_step_name, prev_step_name (for insertion location of the new step)
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_process_step -pn=some_project -sn=new_step -bs=base_step -ps=previous_step
+```
+
+* Delete a deployment process step
+by using the project name (parent_name) and step_name (to be deleted)
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=delete_process_step -pn=clone_demo_full_deploy -sn=new_step
+```
 
 # Design thoughts
 
@@ -208,4 +417,4 @@ You can use user_name/password instead of API-KEY to log in and call Octopus API
 * clone_child can handle both deploymentprocesses and variables
 * Octopus bug: PUT variables does not return ScopeValues
 * TODO: For replace_ids, what if a key is a dict?
-* Why replace_ids had a glitch: when the input is 10 items, only 9 of them are replaced with the new ids; Reason: when key is an id, we pop the value and assign the value to the new key. This could cause an unexpected result while iterating the dict. The solution is to iterate the deep copy of dict.keys() not dict.items()
+* Story on __replace_ids: when the input is 10 items, only 9 of them are replaced with the new ids; Reason: when key is an id, we pop the value and assign the value to the new key. This could cause an unexpected result while iterating the dict. The solution is to iterate the deep copy of dict.keys() not dict.items()
