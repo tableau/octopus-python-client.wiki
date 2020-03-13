@@ -55,7 +55,7 @@ Clone from Spaces-1 in Octopus server A to Spaces-2 in Octopus server B
 octopus_python_client -n=octopus_server_A -o=https://octopus_server_A/api/ -k=API-KEY -a=get_all -s=Spaces-1 -ow
 ```
 
-* Step 2: copy everything under folder octopus_server_A/Spaces-1 to folder octopus_server_B/fake_space
+* Step 2: copy everything under folder octopus_server_A/Spaces-1 to folder octopus_server_B/fake_space (do not use a real space id in Octopus server B)
 * Step 3: run above commands for cloning the whole space, a few types, or one item
 ```
 octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=fake_space -ds=Spaces-2
