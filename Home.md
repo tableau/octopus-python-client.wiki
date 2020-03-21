@@ -20,12 +20,12 @@ https://pypi.org/project/octopus-python-client/ (may not be the latest version)
 
 * by user_name and password
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -u=guest -p=guest -s=Spaces-1 -a=get_all
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -u=guest -p=guest -s=Spaces-1 -a=get_types
 ```
 
 * by api_key
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_all
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_types
 ```
 
 ## Migration/clone data across spaces/servers
@@ -52,7 +52,7 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 Clone from Spaces-1 in Octopus server A to Spaces-2 in Octopus server B
 * Step 1: get all data types in Spaces-1 of Octopus server A:
 ```
-octopus_python_client -n=octopus_server_A -o=https://octopus_server_A/api/ -k=API-KEY -a=get_all -s=Spaces-1 -ow
+octopus_python_client -n=octopus_server_A -o=https://octopus_server_A/api/ -k=API-KEY -a=get_types -s=Spaces-1 -ow
 ```
 
 * Step 2: copy everything under folder octopus_server_A/Spaces-1 to folder octopus_server_B/fake_space (do not use a real space id in Octopus server B)
@@ -76,15 +76,25 @@ octopus_python_client -n=ceds -o=https://demo.octopusdeploy.com/api/ -k=API-KEY 
 ```
 
 ## Get multiple items
-
-* Get all configurations and settings from a Octopus server
+* Get configurations and settings from a few spaces you have permission to access in a Octopus server
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=get_all -ow
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=get_spaces -ss=my_space,Spaces-1,Spaces-22 -ow
+```
+
+* Get configurations and settings from all spaces you have permission to access in a Octopus server
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=get_spaces -ow
+```
+
+
+* Get all configurations and settings from outer space in a Octopus server
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=get_types -ow
 ```
 
 * Get all configurations and settings from Octopus server under a space
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_all -ow
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_types -ow
 ```
 
 * Get all configurations for a certain type
