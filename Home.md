@@ -418,13 +418,29 @@ You can use user_name/password instead of API-KEY to log in and call Octopus API
 }
 ```
 
-## Other notes
-* The code does not clone interruptions.
-* The code does not clone artifacts.
+## clone does not support
+* interruptions
+* artifacts
+
+## code related to the Octopus bugs
 * add workaround for variables/all (504 Gateway Time-out) and clone variables; TODO: remove the workaround after fixing https://help.octopus.com/t/504-gateway-time-out-on-getting-all-variables/24732
+* Octopus bug: PUT variables does not return ScopeValues
+* Add workaround for a bug in Octopus: PUT a runbook with null RunbookProcessId will remove RunbookProcessId from destination space; that should not happen and it is different from other data types in Octopus
+* RunbookProcesses (https://demo.octopus.com/swaggerui/index.html#/RunbookProcess/getRunbookProcessById shows the API is run runbookProcess and missing "es")
+
+## TODO
+* fix the workaround for VersioningStrategy in the project; TODO once the migration supports clone packages; we do not have to pre-process VersioningStrategy
+* For replace_ids, what if a key is a dict?
+
+
+## Other notes
 * LibraryVariableSets-100 has many versions, so need to sort and write versions one by one; but it seems not very useful for the destination space to keep all versions; so just put the last version.
 * Wherever "Version" is seen in the payload, it must match "Version" from the new space by calling "GET" first before running a "PUT" operation
 * clone_child can handle both deploymentprocesses and variables
-* Octopus bug: PUT variables does not return ScopeValues
-* TODO: For replace_ids, what if a key is a dict?
 * Story on __replace_ids: when the input is 10 items, only 9 of them are replaced with the new ids; Reason: when key is an id, we pop the value and assign the value to the new key. This could cause an unexpected result while iterating the dict. The solution is to iterate the deep copy of dict.keys() not dict.items()
+* Fix cloning runbookProcesses
+* Add clone accounts (removing the null token)
+* Add clone build-information
+* Get all users extended information
+* Use fake_space flag to explicitly identify cloning server to server
+* improved delete: delete the unused sub-items when the item cannot be deleted due to some sub-items are used
