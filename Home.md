@@ -285,7 +285,10 @@ An Octopus API client tool across the different platform to manage Octopus serve
 ## Technical details
 
 ### Migration types analysis
-Migrate the Octopus server from one space to another space can including these types:
+
+[[/images/Octopus_Data_Tree.png|Octopus Data Tree]]
+
+Migrate the Octopus server from one space to another space can including these types (the types below may not be up to date):
 * basic types which have no dependencies on other types: 'actiontemplates', 'artifacts', 'certificates', 'dashboardconfiguration', 'environments', 'feeds', 'interruptions', 'machinepolicies', 'machines', 'proxies', 'subscriptions', 'tagsets', 'teams', 'libraryvariablesets', 'workerpools' etc
 * complex types which have dependencies on other types: 'workers', 'lifecycles', 'projectgroups', 'projects', 'tenants', 'channels', projecttriggers etc
 * child types which must be migrated after parent types are migrated: tenantvariables, variables, deploymentprocesses
@@ -406,7 +409,7 @@ Child types need post-processing, such as deploymentprocesses, variables, and te
 #### Tenant Tags (tagsets)
 Recursively clone only required tags wherever the tags referenced in other items;  use tag's canonical name as the key and value in the src_id_vs_dst_id_map. Now we do not need to clone all tags first before cloning other items. The tenant tags are created on the fly with any entities linking to the tenant tags. Because tenant tags do not follow the style of the rest Octopus entities. The most Octopus entities generally have id/name, and when they are referenced, they are referenced by id like Channels-1. However, when tenant tags are referenced by other entities, they are referenced as the actual canonical name like Pod/TenantSun, so you do not have to know the id to find the link and you can directly create the tenant tags when you see the link. If the destination space already has the same tagset, each tag of each tagset must use the destination Tag ID not the source Tag ID, so we have to replace each tag id with the destination ones, otherwise, it shows"Tag Id is in invalid format." What about additional Tag ID in the source space? Do we need to remove the ID from the source tag? Yes!!!
 
-## Authentication
+### Authentication
 You can use user_name/password instead of API-KEY to log in and call Octopus APIs. You do need to explicitly put user_name/password or api_key in the configuration file shown below. These values should be specified in the command line.
 ```json
 {
@@ -418,22 +421,17 @@ You can use user_name/password instead of API-KEY to log in and call Octopus API
 }
 ```
 
-## clone does not support
+### clone does not support
 * interruptions
 * artifacts
 
-## code related to the Octopus bugs
+### code related to the Octopus bugs
 * add workaround for variables/all (504 Gateway Time-out) and clone variables; TODO: remove the workaround after fixing https://help.octopus.com/t/504-gateway-time-out-on-getting-all-variables/24732
 * Octopus bug: PUT variables does not return ScopeValues
 * Add workaround for a bug in Octopus: PUT a runbook with null RunbookProcessId will remove RunbookProcessId from destination space; that should not happen and it is different from other data types in Octopus
 * RunbookProcesses (https://demo.octopus.com/swaggerui/index.html#/RunbookProcess/getRunbookProcessById shows the API is run runbookProcess and missing "es")
 
-## TODO
-* fix the workaround for VersioningStrategy in the project; TODO once the migration supports clone packages; we do not have to pre-process VersioningStrategy
-* For replace_ids, what if a key is a dict?
-
-
-## Other notes
+### Other notes
 * LibraryVariableSets-100 has many versions, so need to sort and write versions one by one; but it seems not very useful for the destination space to keep all versions; so just put the last version.
 * Wherever "Version" is seen in the payload, it must match "Version" from the new space by calling "GET" first before running a "PUT" operation
 * clone_child can handle both deploymentprocesses and variables
@@ -444,3 +442,8 @@ You can use user_name/password instead of API-KEY to log in and call Octopus API
 * Get all users extended information
 * Use fake_space flag to explicitly identify cloning server to server
 * improved delete: delete the unused sub-items when the item cannot be deleted due to some sub-items are used
+
+## TODO
+* fix the workaround for VersioningStrategy in the project; TODO once the migration supports clone packages; we do not have to pre-process VersioningStrategy
+* For replace_ids, what if a key is a dict?
+
