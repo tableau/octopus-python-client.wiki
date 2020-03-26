@@ -442,6 +442,7 @@ You can use user_name/password instead of API-KEY to log in and call Octopus API
 * Get all users extended information
 * Use fake_space flag to explicitly identify cloning server to server
 * improved delete: delete the unused sub-items when the item cannot be deleted due to some sub-items are used
+* Fix when the reference item ids are broken due to the removed reference item; Better solutions: 1. fix the source space by removing the broken reference ids; 2. download the whole space into files, remove the broken id from file, and clone by files (just like cloning from one Octopus server to another); Some broken reference is not item ids, but item names; it is very hard to replace them, so if clone failed due to the broken reference, please fix the source space first before cloning;
 
 ## TODO
 * fix the workaround for VersioningStrategy in the project; TODO once the migration supports clone packages; we do not have to pre-process VersioningStrategy
