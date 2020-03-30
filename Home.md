@@ -10,11 +10,11 @@ https://pypi.org/project/octopus-python-client/ (may not be the latest version)
 * -u user_name
 * -p password
 * -k api_key
-* -ow means overwrite the existing items without asking
-* -n is the folder name you want to store your local file
-* -o is the Octopus endpoint including /api/
-* -a is action (please see the code or -h for all actions supported)
-* -s Spaces id or name, also the subfolder name for the items inside this space; if no spaces id specified, the command will download all items inside and outside spaces; and save them under "outer_space"
+* -ow overwrite the existing items without asking
+* -n folder name you want to store your local file
+* -o the Octopus endpoint including /api/
+* -a action (please see the code or -h for all actions supported)
+* -s spaces id or name, also the subfolder name for the items inside this space; if no spaces id specified, the command will download all items inside and outside spaces; and save them under "outer_space"
 
 ## Authentication
 
@@ -72,8 +72,49 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 * Import the project (from the migration package uploaded by the export server)
 If the Octopus server is on-premise and external Octopus server cannot access, you can migrate it to another external Octopus test server and download the migration package and later you can upload the migration package to the internal on-premise Octopus server
 ```
-octopus_python_client -n=ceds -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create -tp=migrations/import -bn=import_settings -nm=migration_import_task_response
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create -tp=migrations/import -bn=import_settings -nm=migration_import_task_response
 ```
+
+## Release and deployment
+### Create a release
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_release -s=Spaces-1 -rv=1234.4567.90 -pj=some_project -cn=some_channel -nt="your notes" -vs=packages_versions_variable_set_name -pv="{\"package.alpha\": \"20.0225.1714\", \"package.gamma\": \"20.0325.0839\"}"
+```
+* -rv release_version: optional, it must be unique and be never used if present; if absent, will use the Release Version setting in project
+* -pj project_name: required
+* -cn channel_name: optional, if absent, will use the default one automatically
+* -nt notes: optional
+* -vs variable_set_name: optional, the variable set to store the packages/versions overwrites, instead of using the default ones loaded from the deployment process template
+* -pv package_version_json: optional, json format dictionary to let user overwrites the packages/versions instead of using the default ones loaded from the deployment process template; -pv overwrites -vs if package names collide
+
+### Create a deployment
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_deployment -s=Spaces-1 -ri=Releases-1234 -en=some_environment -tn=some_tenant -cm="your comments"
+```
+* -ri release_id: required, the output from create_release
+* -en environment_name: required
+* -tn tenant_name: required
+* -cm comments: optional
+
+### Create a release and a deployment at once
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_release_deployment -s=Spaces-1 -rv=1234.4567.90 -pj=some_project -cn=some_channel -nt="your notes" -vs=packages_versions_variable_set_name -pv="{\"package.alpha\": \"20.0225.1714\", \"package.gamma\": \"20.0325.0839\"}" -en=some_environment -tn=some_tenant -cm="your comments"
+```
+* the argument explanation see above two commands
+
+## Tasks
+### Get task status
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=task_status -s=Spaces-1 -ti=ServerTasks-12345
+```
+* -ti task_id: required
+
+### Wait for task to be completed or time out
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=wait_task -ti=ServerTasks-12345 -tl=3600
+```
+* -tl time_limit_second: optional; time limit in seconds while waiting for the task to be completed; default is 600 seconds
+* return: the task status
 
 ## Get multiple items
 * Get configurations and settings from a few spaces you have permission to access in a Octopus server
@@ -111,13 +152,13 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 * Delete all configurations for a certain type under a space
 If some configurations are referenced by other configurations, you may need to delete the referencing configurations first (delete all packages through command below)
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete_type -tp=packages
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete_type -tp=tagsets
 ```
 
 ## Process single item
 * Get one configuration for a certain type by using the name
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get -tp=tenants -nm=BMW
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get -tp=tenants -nm=some_tenant_name
 ```
 
 * Get one configuration for a certain type by using the id
@@ -128,7 +169,7 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 
 * Update an existing configuration for a certain type by using the local configuration file
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update -tp=projects -nm="Commerce API Service"
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update -tp=projects -nm=some_project_name
 ```
 
 * Update an existing configuration for a certain type by using the id
@@ -150,12 +191,12 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 * Delete a configuration for a certain type
 it may throw error showing the configuration is used/referenced by other configurations, so you may need to delete the reference configuration first
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete -tp=projects -nm=project_to_be_deleted
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete -tp=tagsets -nm=tagset_to_be_deleted
 ```
 
 * Merge a configuration for a certain type from the local file
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update_merge -tp=tagsets -nm=FeatureFlags -ck=Tags
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update_merge -tp=tagsets -nm=soem_tagset_name -ck=Tags
 ```
 
 ## Process child item
@@ -163,59 +204,59 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 * Get a child configuration of a parent item
 by using the parent_name, parent_type, child_type, and child_id_key
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=get_child -pt=projects -pn=demo_full_deploy -ct=deploymentprocesses -ck=DeploymentProcessId
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=get_child -pt=projects -pn=parent_name -ct=deploymentprocesses -ck=DeploymentProcessId
 ```
 
 * Update a child configuration of a parent item from the local child file
 by using the parent_name, parent_type, child_type, and child_id_key (e.g. 'DeploymentProcessId')
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=update_child -pt=projects -pn=demo_full_deploy -ct=deploymentprocesses -ck=DeploymentProcessId
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=update_child -pt=projects -pn=parent_name -ct=deploymentprocesses -ck=DeploymentProcessId
 ```
 
 * Clone a child configuration of a parent item from another parent
 by using the parent_name, base_parent_name, parent_type, child_type, child_id_key (e.g. 'DeploymentProcessId'), and sub_item_key (e.g. 'Steps'. sub_item_key is for extracting the content in the child item. The content is the data changed)
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_child -pt=projects -pn=clone_demo_full_deploy -bp=demo_full_deploy -ct=deploymentprocesses -ck=DeploymentProcessId -sk=Steps
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_child -pt=projects -pn=parent_project_name -bp=base_parent_project_name -ct=deploymentprocesses -ck=DeploymentProcessId -sk=Steps
 ```
 
 ## Projects and deployment processes specific
 * Clone a project including the deployment process based on an existing project
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=clone_project -nm=cloned_project -bn=base_project
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=clone_project -pj=cloned_project -bn=base_project
 ```
 
 * Update the variable sets for a project by adding a suffix
 for the variable sets names and matching the new variable sets
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update_variable_sets -nm=some_project -sf=suffix_name
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update_variable_sets -pj=some_project -sf=suffix_name
 ```
 
 * Update the variable sets for a project by removing a suffix
 for the variable sets names and matching the new variable sets; -rs means removing the suffix
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update_variable_sets -nm=some_project -sf=suffix_name -rs
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update_variable_sets -pj=some_project -sf=suffix_name -rs
 ```
 
 * Get a project (can be done by -a=get too)
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_project -nm=some_project
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_project -pj=some_project
 ```
 
 * Delete a project (can be done by -a=delete too)
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete_project -nm=project_to_be_deleted
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete_project -pj=project_to_be_deleted
 ```
 
 * Clone a deployment process step from an existing step
-by using the project name (parent_name), new step_name, base_step_name, prev_step_name (for insertion location of the new step)
+by using the project name, new step_name, base_step_name, prev_step_name (for insertion location of the new step)
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_process_step -pn=some_project -sn=new_step -bs=base_step -ps=previous_step
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_process_step -pj=some_project -sn=new_step -bs=base_step -ps=previous_step
 ```
 
 * Delete a deployment process step
-by using the project name (parent_name) and step_name (to be deleted)
+by using the project name and step_name (to be deleted)
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=delete_process_step -pn=clone_demo_full_deploy -sn=new_step
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=delete_process_step -pj=some_project -sn=step_to_be_deleted
 ```
 
 # Design thoughts
