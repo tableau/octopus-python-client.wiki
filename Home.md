@@ -475,6 +475,7 @@ You can use user_name/password instead of API-KEY to log in and call Octopus API
 * Octopus bug: PUT variables does not return ScopeValues
 * Add workaround for a bug in Octopus: PUT a runbook with null RunbookProcessId will remove RunbookProcessId from destination space; that should not happen and it is different from other data types in Octopus
 * RunbookProcesses (https://demo.octopus.com/swaggerui/index.html#/RunbookProcess/getRunbookProcessById shows the API is run runbookProcess and missing "es")
+* Octopus treats string case insensitive for item names (I added a temp fix for it)
 
 ### Other notes
 * LibraryVariableSets-100 has many versions, so need to sort and write versions one by one; but it seems not very useful for the destination space to keep all versions; so just put the last version.
