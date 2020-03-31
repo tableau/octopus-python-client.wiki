@@ -89,7 +89,7 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 * -cn channel_name: optional, if absent, will use the default one automatically
 * -nt notes: optional
 * -vs variable_set_name: optional, the variable set to store the packages/versions overwrites, instead of using the default ones loaded from the deployment process template
-* -pv package_version_json: optional, json format dictionary to let user overwrites the packages/versions instead of using the default ones loaded from the deployment process template; -pv overwrites -vs if package names collide
+* -pv package_version_dict: optional, python format dictionary to let user overwrites the packages/versions instead of using the default ones loaded from the deployment process template; -pv overwrites -vs if package names collide
 
 ### Create a deployment
 ```
