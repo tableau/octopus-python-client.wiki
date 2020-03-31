@@ -109,16 +109,17 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 ## Tasks
 ### Get task status
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=task_status -s=Spaces-1 -ti=ServerTasks-12345
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=task_status -s=Spaces-1 -id=ServerTasks-12345
 ```
-* -ti task_id: required
+* -id task_id: required
+* return task status: Success, Failed, Executing etc
 
 ### Wait for task to be completed or time out
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=wait_task -ti=ServerTasks-12345 -tl=3600
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=wait_task -id=ServerTasks-12345 -tl=3600
 ```
 * -tl time_limit_second: optional; time limit in seconds while waiting for the task to be completed; default is 600 seconds
-* return: the task status
+* return: the final task status
 
 ## Get multiple items
 * Get configurations and settings from a few spaces you have permission to access in a Octopus server
