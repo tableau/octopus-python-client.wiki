@@ -6,11 +6,15 @@ https://pypi.org/project/octopus-python-client/ (may not be the latest version)
 ## Help
 `octopus_python_client -h`
 
+## Log
+log file octopus_python_client.log is in the execution folder
+
 ## Common arguments
 * -u user_name
 * -p password
 * -k api_key
-* -ow overwrite the existing items without asking
+* -ow overwrite if present, overwrite the existing items without asking
+* -ns no_stdout if present, disable all stdout
 * -n folder name you want to store your local file
 * -o the Octopus endpoint including /api/
 * -a action (please see the code or -h for all actions supported)
@@ -78,7 +82,7 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 ## Release and deployment
 ### Create a release
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_release -s=Spaces-1 -rv=1234.4567.90 -pj=some_project -cn=some_channel -nt="your notes" -vs=packages_versions_variable_set_name -pv="{\"package.alpha\": \"20.0225.1714\", \"package.gamma\": \"20.0325.0839\"}"
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_release -s=Spaces-1 -rv=1234.4567.90 -pj=some_project -cn=some_channel -nt="your notes" -vs=packages_versions_variable_set_name -pv="{'package.alpha': '20.0225.1714', 'package.gamma': '20.0325.0839'}"
 ```
 * -rv release_version: optional, it must be unique and be never used if present; if absent, will use the Release Version setting in project
 * -pj project_name: required
@@ -98,7 +102,7 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 
 ### Create a release and a deployment at once
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_release_deployment -s=Spaces-1 -rv=1234.4567.90 -pj=some_project -cn=some_channel -nt="your notes" -vs=packages_versions_variable_set_name -pv="{\"package.alpha\": \"20.0225.1714\", \"package.gamma\": \"20.0325.0839\"}" -en=some_environment -tn=some_tenant -cm="your comments"
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_release_deployment -s=Spaces-1 -rv=1234.4567.90 -pj=some_project -cn=some_channel -nt="your notes" -vs=packages_versions_variable_set_name -pv="{'package.alpha': '20.0225.1714', 'package.gamma': '20.0325.0839'}" -en=some_environment -tn=some_tenant -cm="your comments"
 ```
 * the argument explanation see above two commands
 
