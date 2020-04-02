@@ -245,7 +245,7 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 * Update the variable sets for a project by removing a suffix and then adding a suffix
 for the variable sets names and matching the new variable sets; -rs means removing the suffix, -as means adding the suffix
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update_variable_sets -pj=some_project -sf=suffix_name -as=suffix_name
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=update_variable_sets -pj=some_project -rs=suffix_name -as=suffix_name
 ```
 
 * Get a project (can be done by -a=get too)
