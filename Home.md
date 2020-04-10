@@ -82,14 +82,12 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 ## Release and deployment
 ### Create a release
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_release -s=Spaces-1 -rv=1234.4567.90 -pj=some_project -cn=some_channel -nt="your notes" -vs=packages_versions_variable_set_name -pv="{'package.alpha': '20.0225.1714', 'package.gamma': '20.0325.0839'}"
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_release -s=Spaces-1 -rv=1234.4567.90 -pj=some_project -cn=some_channel -nt="{'packages':{'package.alpha': '20.0225.1714', 'package.gamma': '20.0325.0839'},'release_versions':'release_versions.beta'}"
 ```
 * -rv release_version: optional, it must be unique and be never used if present; if absent, will use the Release Version setting in project
 * -pj project_name: required
 * -cn channel_name: optional, if absent, will use the default one automatically
-* -nt notes: optional
-* -vs variable_set_name: optional, the variable set to store the packages/versions overwrites, instead of using the default ones loaded from the deployment process template
-* -pv package_version_dict: optional, python format dictionary to let user overwrites the packages/versions instead of using the default ones loaded from the deployment process template; -pv overwrites -vs if package names collide
+* -nt notes: optional, it can be used to store a python dictionary format to input user specific package versions instead of the default ones. for the above example, 'release_versions':'release_versions.beta' asks the tool to load the packages/versions overwrites from the variable set 'release_versions.beta', instead of using the default ones loaded from the deployment process template; 'packages':{'package.alpha': '20.0225.1714', 'package.gamma': '20.0325.0839'} let user overwrites the packages/versions directly and this will also overwrite the ones loaded from the variable set named 'release_versions.beta'
 
 ### Create a deployment
 ```
@@ -102,7 +100,7 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 
 ### Create a release and a deployment at once
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_release_deployment -s=Spaces-1 -rv=1234.4567.90 -pj=some_project -cn=some_channel -nt="your notes" -vs=packages_versions_variable_set_name -pv="{'package.alpha': '20.0225.1714', 'package.gamma': '20.0325.0839'}" -en=some_environment -tn=some_tenant -cm="your comments"
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_release_deployment -s=Spaces-1 -rv=1234.4567.90 -pj=some_project -cn=some_channel -en=some_environment -tn=some_tenant -cm="your comments" -nt="{'packages':{'package.alpha': '20.0225.1714', 'package.gamma': '20.0325.0839'},'release_versions':'release_versions.beta'}"
 ```
 * the argument explanation see above two commands
 
