@@ -119,7 +119,7 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 * -tl time_limit_second: optional; time limit in seconds while waiting for the task to be completed; default is 600 seconds
 * return: the final task status
 
-## Get multiple items
+## Process multiple items
 * Get configurations and settings from a few spaces you have permission to access in a Octopus server
 ```
 octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=get_spaces -ss=my_space,Spaces-1,Spaces-22 -ow
@@ -157,6 +157,17 @@ If some configurations are referenced by other configurations, you may need to d
 ```
 octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete_type -tp=tagsets
 ```
+
+* Delete all cloneable types under a space
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete_types
+```
+
+* Delete specified types under a space
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete_types -ts=tenants,tagsets
+```
+
 
 ## Process single item
 * Get one configuration for a certain type by using the name
