@@ -33,17 +33,18 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 ```
 
 ## Migration/clone data across spaces/servers
-### Clone data from one space to another space
+### Common arguments
 source octopus server information is for cloning from server to server and they are optional for cloing from space to space on the same server
--sre source octopus server endpont (optional)
--srn source octopus server local folder name (optional)
--srk source octopus server api key
--sru source octopus server user name
--srp source octopus server user password
+* -sre source octopus server endpont (optional)
+* -srn source octopus server local folder name (optional)
+* -srk source octopus server api key
+* -sru source octopus server user name
+* -srp source octopus server user password
 
--srs source space name or id (it is for both cloning space to space and cloning from server to server)
--lsr indicate the source server/space is local files and you are cloning from local files to a destination server/space
+* -srs source space name or id (it is for both cloning space to space and cloning from server to server)
+* -lsr indicate the source server/space is local files and you are cloning from local files to a destination server/space
 
+### Clone data from one space to another space
 * Clone all cloneable types from space to space within an Octopus server
 ```
 octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -srs=source_space -s=destination_space
