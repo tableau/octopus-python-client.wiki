@@ -34,22 +34,29 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 
 ## Migration/clone data across spaces/servers
 ### Clone data from one space to another space
--ds means destination space
+source octopus server information is for cloning from server to server and they are optional for cloing from space to space on the same server
+-sre source octopus server endpont (optional)
+-srn source octopus server local folder name (optional)
+-srk source octopus server api key
+-sru source octopus server user name
+-srp source octopus server user password
+
+-srs source space name or id (it is for both cloning space to space and cloning from server to server)
+-lsr indicate the source server/space is local files and you are cloning from local files to a destination server/space
 
 * Clone all cloneable types from space to space within an Octopus server
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=source_space -ds=destination_space
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -srs=source_space -s=destination_space
 ```
 
-* clone all must-have types (environments) + tenants + tagsets
+* clone tenants + tagsets
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=source_space -ds=destination_space -ts=tenants,tagsets
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -srs=source_space -s=destination_space -ts=tenants,tagsets
 ```
 
-* Clone single item and its all dependencies from one space to another space
-all must-have types (environments) + project "some_project"
+* Clone single item and its all dependencies from one space to another space: project "some_project"
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space_item -s=source_space -ds=destination_space -tp=projects -nm=some_project
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space_item -srs=source_space -s=destination_space -tp=projects -nm=some_project
 ```
 
 ### Clone data from one Octopus server to another Octopus server
@@ -62,9 +69,9 @@ octopus_python_client -n=octopus_server_A -o=https://octopus_server_A/api/ -k=AP
 * Step 2: copy everything under folder octopus_server_A/Spaces-1 to folder octopus_server_B/fake_space (do not use a real space id in Octopus server B)
 * Step 3: run above commands for cloning the whole space, a few types, or one item
 ```
-octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=fake_space -ds=Spaces-2
-octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -s=fake_space -ds=Spaces-2 -ts=tenants,tagsets
-octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space_item -s=fake_space -ds=Spaces-2 -tp=projects -nm=some_project
+octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -srs=fake_space -s=Spaces-2 -lsr
+octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -srs=fake_space -s=Spaces-2 -lsr -ts=tenants,tagsets
+octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space_item -srs=fake_space -s=Spaces-2 -lsr -tp=projects -nm=some_project
 ```
 
 ### A wrapper command calling the existing Octopus import/export APIs (not recommended)
