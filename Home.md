@@ -281,6 +281,11 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete_project -pj=project_to_be_deleted
 ```
 
+* Delete projects in specific project groups excluding certain projects
+```
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=delete_projects -pgs="Project Group 1,Project Group 2" -eps="Excluded Project 1,Excluded Project 2"
+```
+
 * Clone a deployment process step from an existing step
 by using the project name, new step_name, base_step_name, prev_step_name (for insertion location of the new step)
 ```
