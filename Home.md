@@ -25,12 +25,12 @@ log file octopus_python_client.log is in the execution folder
 
 * by user_name and password
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -user=guest -pass=guest -s=Spaces-1 -a=get_types -pem=/path/file.pem
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -user=guest -pass=guest -s=Spaces-1 -a=get_types -m=/path/file.pem
 ```
 
 * by api_key
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_types -pem=/path/file.pem
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_types -m=/path/file.pem
 ```
 
 ## Migration/clone data across spaces/servers
