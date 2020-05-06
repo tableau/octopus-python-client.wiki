@@ -65,6 +65,8 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 * source_space on source_server to destination_space on destination_server
 ```
 octopus_python_client -srn=source_server -sre=https://source_server/api/ -srk=SOURCE-API-KEY -srs=source_space -o=http://destination_server/api/ -n=destination_server -k=DESTINATION-API-KEY -s=destination_space -a=clone_space
+octopus_python_client -srn=source_server -sre=https://source_server/api/ -srk=SOURCE-API-KEY -srs=source_space -o=http://destination_server/api/ -n=destination_server -k=DESTINATION-API-KEY -s=destination_space -a=clone_space -ts=tenants,tagsets
+octopus_python_client -srn=source_server -sre=https://source_server/api/ -srk=SOURCE-API-KEY -srs=source_space -o=http://destination_server/api/ -n=destination_server -k=DESTINATION-API-KEY -s=destination_space -a=clone_space_item -tp=projects -nm=some_project
 ```
 
 #### Case #2 two servers are in the different firewalls and the machine running the Octopus python client cannot access both servers at the same time
