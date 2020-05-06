@@ -10,9 +10,10 @@ https://pypi.org/project/octopus-python-client/ (may not be the latest version)
 log file octopus_python_client.log is in the execution folder
 
 ## Common arguments
-* -u user_name
-* -p password
-* -k api_key
+* -user user_name (optional)
+* -pass password (optional)
+* -m octopus endpoint root pem file path (optional)
+* -k api_key (optional, needed if user/pass do not exist)
 * -ow overwrite if present, overwrite the existing items without asking
 * -ns no_stdout if present, disable all stdout
 * -n folder name you want to store your local file
@@ -24,12 +25,12 @@ log file octopus_python_client.log is in the execution folder
 
 * by user_name and password
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -u=guest -p=guest -s=Spaces-1 -a=get_types
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -user=guest -pass=guest -s=Spaces-1 -a=get_types -pem=/path/file.pem
 ```
 
 * by api_key
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_types
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -s=Spaces-1 -a=get_types -pem=/path/file.pem
 ```
 
 ## Migration/clone data across spaces/servers
@@ -40,6 +41,7 @@ source octopus server information is for cloning from server to server and they 
 * -srk source octopus server api key
 * -sru source octopus server user name
 * -srp source octopus server user password
+* -srm source octopus server pem file path
 
 * -srs source space name or id (it is for both cloning space to space and cloning from server to server)
 * -lsr indicate the source server/space is local files and you are cloning from local files to a destination server/space
@@ -138,7 +140,7 @@ octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/a
 ## Process multiple items
 * Get configurations and settings from a few spaces you have permission to access in a Octopus server
 ```
-octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=get_spaces -ss=my_space,Spaces-1,Spaces-22 -ow
+octopus_python_client -n=octopus_demo_server -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=get_spaces -sps="my space,Spaces-1,Spaces-22" -ow
 ```
 
 * Get configurations and settings from all spaces you have permission to access in a Octopus server
