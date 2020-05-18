@@ -44,7 +44,7 @@ source octopus server information is for cloning from server to server and they 
 * -srm source octopus server pem file path
 
 * -srs source space name or id (it is for both cloning space to space and cloning from server to server)
-* -lsr indicate the source server/space is local files and you are cloning from local files to a destination server/space
+* -ld indicate the source server/space is local data files and you are cloning from local data files to a destination server/space
 
 ### Clone data from one space to another space
 * Clone all cloneable types from space to space within an Octopus server
@@ -81,9 +81,9 @@ octopus_python_client -n=octopus_server_A -o=https://octopus_server_A/api/ -k=AP
 * Step 2: copy everything under folder octopus_server_A/Spaces-1 to folder octopus_server_B/fake_space (do not use a real space id in Octopus server B)
 * Step 3: run above commands for cloning the whole space, a few types, or one item
 ```
-octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -srs=fake_space -s=Spaces-2 -lsr
-octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -srs=fake_space -s=Spaces-2 -lsr -ts=tenants,tagsets
-octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space_item -srs=fake_space -s=Spaces-2 -lsr -tp=projects -nm=some_project
+octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -srs=fake_space -s=Spaces-2 -ld
+octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -srs=fake_space -s=Spaces-2 -ld -ts=tenants,tagsets
+octopus_python_client -n=octopus_server_B -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space_item -srs=fake_space -s=Spaces-2 -ld -tp=projects -nm=some_project
 ```
 ### A wrapper command calling the existing Octopus import/export APIs (not recommended)
 * Export: if the Octopus server is on-premise and external Octopus server cannot access, you can migrate it to another external Octopus test server and download the migration package and later you can upload the migration package to the internal on-premise Octopus server
