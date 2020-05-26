@@ -6,6 +6,9 @@ https://pypi.org/project/octopus-python-client/ (may not be the latest version)
 ## Help
 `octopus_python_client -h`
 
+## Start GUI
+`octopus_python_client`
+
 ## Log
 log file octopus_python_client.log is in the execution folder
 
