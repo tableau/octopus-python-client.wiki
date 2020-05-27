@@ -49,8 +49,8 @@ source octopus server information is for cloning from server to server and they 
 * -srs source space name or id (it is for both cloning space to space and cloning from server to server)
 * -ld indicate the source server/space is local data files and you are cloning from local data files to a destination server/space
 
-### Clone data from one space to another space
-* Clone all cloneable types from space to space within an Octopus server
+### Clone data from one space to another space on the same server
+* Clone all cloneable types from space to space
 ```
 octopus_python_client -d=current -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=clone_space -srs=source_space -s=destination_space
 ```
