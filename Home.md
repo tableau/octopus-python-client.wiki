@@ -112,10 +112,15 @@ octopus_python_client -d=current -o=https://demo.octopusdeploy.com/api/ -k=API-K
 * -nt notes: optional, it can be used to store a python dictionary format to input user specific package versions instead of the default ones. for the above example, 'release_versions':'release_versions.beta' asks the tool to load the packages/versions overwrites from the variable set 'release_versions.beta', instead of using the default ones loaded from the deployment process template; 'packages':{'package.alpha': '20.0225.1714', 'package.gamma': '20.0325.0839'} let user overwrites the packages/versions directly and this will also overwrite the ones loaded from the variable set named 'release_versions.beta'
 
 ### Create a deployment
+use a release_id to create a deployment
 ```
 octopus_python_client -d=current -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_deployment -s=Spaces-1 -ri=Releases-1234 -en=some_environment -tn=some_tenant -cm="your comments"
 ```
-* -ri release_id: required, the output from create_release
+use a project_name to create a deployment (create a deployment against the latest release in this project)
+```
+octopus_python_client -d=current -o=https://demo.octopusdeploy.com/api/ -k=API-KEY -a=create_deployment -s=Spaces-1 -pj=some_project -en=some_environment -tn=some_tenant -cm="your comments"
+```
+* -ri release_id: optional, the output from create_release; if missing, you need -pj=some_project
 * -en environment_name: required
 * -tn tenant_name: required
 * -cm comments: optional
