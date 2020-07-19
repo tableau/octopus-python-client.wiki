@@ -1,7 +1,7 @@
 # Installation
 * See README.md
 * [PYPI Octopus-python-client](https://pypi.org/project/octopus-python-client/)
-* [Video instrutions on YouTube](https://www.youtube.com/playlist?list=PL2fpVtvfIcu2zgAX0LdxLpSuh3ceDeVT7)
+* [Video instructions on YouTube](https://www.youtube.com/playlist?list=PL2fpVtvfIcu2zgAX0LdxLpSuh3ceDeVT7)
 
 # Run
 ## Help
