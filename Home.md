@@ -1,5 +1,5 @@
 # Installation
-* See README.md
+* See [README.md](https://github.com/tableau/octopus-python-client/blob/master/README.md)
 * [PYPI Octopus-python-client](https://pypi.org/project/octopus-python-client/)
 * [Video instructions on YouTube](https://www.youtube.com/playlist?list=PL2fpVtvfIcu2zgAX0LdxLpSuh3ceDeVT7)
 
