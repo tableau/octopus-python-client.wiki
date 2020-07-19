@@ -1,6 +1,7 @@
 # Installation
-See README.md
-https://pypi.org/project/octopus-python-client/ (may not be the latest version)
+* See README.md
+* [PYPI Octopus-python-client](https://pypi.org/project/octopus-python-client/)
+* [Video instrutions on YouTube](https://www.youtube.com/playlist?list=PL2fpVtvfIcu2zgAX0LdxLpSuh3ceDeVT7)
 
 # Run
 ## Help
@@ -9,7 +10,7 @@ https://pypi.org/project/octopus-python-client/ (may not be the latest version)
 ## Start GUI
 `octopus_python_client`
 
-MacOS issue: https://stackoverflow.com/questions/52529403/button-text-of-tkinter-does-not-work-in-mojave
+[MacOS issue](https://stackoverflow.com/questions/52529403/button-text-of-tkinter-does-not-work-in-mojave)
 
 ## Log
 log file octopus_python_client.log is in the execution folder
