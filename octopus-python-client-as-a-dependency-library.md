@@ -1,6 +1,13 @@
 How to use Octopus python client as a convenient library to do a lot of Octopus operation through its restful APIs; behind is hundreds of lines of code saving: request payload setup, error handling, space handling, json to dict, json to list, filtering, search; why can we get the stats by using just tens of lines of code and how can I get a lot of Octopus things done in a few hours;
 
-### Common functions
+# Major data payloads for the Octopus APIs
+## list of items (list)
+[list of projects](https://demo.octopus.com/api/projects)
+
+## single item (dictionary)
+[single project](https://demo.octopus.com/api/projects/Projects-901)
+
+# Common functions
 * [http request](https://github.com/tableau/octopus-python-client/blob/master/src/octopus_python_client/utilities/send_requests_to_octopus.py)
 * [get_list_spaces](https://github.com/tableau/octopus-python-client/blob/c73f0ca4367c30aa2c5e5fc20fff14957033a532/src/octopus_python_client/common.py#L300)
 * [get_one_type_ignore_error](https://github.com/tableau/octopus-python-client/blob/c73f0ca4367c30aa2c5e5fc20fff14957033a532/src/octopus_python_client/common.py#L414)
