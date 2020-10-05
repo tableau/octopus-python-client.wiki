@@ -8,7 +8,7 @@
 `octopus_python_client -h`
 
 ## Start GUI
-`octopus_python_client`
+`octopus_python_client_gui`
 
 [MacOS issue](https://stackoverflow.com/questions/52529403/button-text-of-tkinter-does-not-work-in-mojave)
 
